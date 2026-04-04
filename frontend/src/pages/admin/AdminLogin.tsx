@@ -32,7 +32,7 @@ const AdminLogin: React.FC = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center gradient-orb-bg px-4">
-      <div className="card max-w-md w-full">
+      <div className="card card-glass max-w-md w-full">
         <h1 className="text-3xl font-heading font-bold gradient-text text-center mb-8">
           Admin Login
         </h1>

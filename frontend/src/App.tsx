@@ -3,6 +3,8 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import LoadingSpinner from './components/ui/LoadingSpinner';
+import { AnimatedBackground, CursorEffect } from './components/effects';
+import { useIsMobile } from './hooks';
 
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
@@ -22,11 +24,24 @@ const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function App() {
+  const isMobile = useIsMobile();
+
   return (
-    <div className="min-h-screen bg-background text-text-primary">
+    <div className="min-h-screen bg-background text-text-primary relative">
+      {/* Animated Background - always visible */}
+      <AnimatedBackground 
+        particleCount={isMobile ? 25 : 50}
+        enableGrid={true}
+        enableParticles={true}
+        enableGradientOrbs={true}
+      />
+      
+      {/* Custom Cursor - disabled on mobile/touch devices */}
+      {!isMobile && <CursorEffect enabled={true} />}
+      
       <Navbar />
       
-      <main>
+      <main className="relative z-10">
         <Suspense fallback={<LoadingSpinner />}>
           <Routes>
             {/* Public Routes */}

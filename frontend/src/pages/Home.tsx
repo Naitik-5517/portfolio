@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useDocumentMeta } from '@/hooks';
 import { getFeaturedProjects } from '@/utils/api';
 import type { Project } from '@/types';
+import { ScrollReveal } from '@/components/effects';
 
 // Tech stack data with icons
 const techStack = [
@@ -95,7 +96,7 @@ const Home: React.FC = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[calc(100vh-80px)] pt-8 flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[calc(100vh-80px)] pt-0 flex items-center justify-center overflow-hidden">
         {/* Animated Background Grid */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-grid-pattern opacity-10" />
@@ -119,11 +120,11 @@ const Home: React.FC = () => {
                 <span className="text-primary-cyan text-sm">Available for freelance work</span>
               </div>
               
-              <p className="text-primary-cyan text-lg md:text-xl mb-4 animate-fade-in">
+              <p className="text-primary-cyan text-lg md:text-xl mb-0 animate-fade-in">
                 Hello, I'm
               </p>
               
-              <h1 className="text-hero-name font-heading font-bold gradient-text mb-6 animate-fade-in">
+              <h1 className="text-hero-name font-heading font-bold gradient-text mb-0 animate-fade-in" style={{ wordSpacing: '-20px' }}>
                 Naitik Maisuriya
               </h1>
               
@@ -213,7 +214,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* Tech Stack Marquee */}
-      <section className="py-12 border-y border-border overflow-hidden">
+      <section className="py-16 mt-12 border-y border-border overflow-hidden">
         <div className="tech-marquee">
           <div className="tech-marquee-content">
             {[...techStack, ...techStack].map((tech, index) => (
@@ -229,104 +230,114 @@ const Home: React.FC = () => {
       {/* About Preview Section */}
       <section className="section-container">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="relative">
-            <div className="aspect-square max-w-md mx-auto relative">
-              {/* Abstract developer illustration */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-cyan/20 to-primary-purple/20 rounded-3xl" />
-              <div className="absolute inset-4 border-2 border-dashed border-primary-cyan/30 rounded-2xl" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="grid grid-cols-3 gap-4">
-                  {[Code2, Database, Server, Globe, Layers, GitBranch, Terminal, Braces, Smartphone].map((Icon, i) => (
-                    <div
-                      key={i}
-                      className="w-16 h-16 rounded-xl bg-cardBg border border-border flex items-center justify-center hover:border-primary-cyan hover:scale-110 transition-all duration-300"
-                      style={{ animationDelay: `${i * 0.1}s` }}
-                    >
-                      <Icon className="text-primary-cyan" size={24} />
-                    </div>
-                  ))}
+          <ScrollReveal animation="fade-right" duration={800}>
+            <div className="relative">
+              <div className="aspect-square max-w-md mx-auto relative">
+                {/* Abstract developer illustration */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary-cyan/20 to-primary-purple/20 rounded-3xl" />
+                <div className="absolute inset-4 border-2 border-dashed border-primary-cyan/30 rounded-2xl" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="grid grid-cols-3 gap-4">
+                    {[Code2, Database, Server, Globe, Layers, GitBranch, Terminal, Braces, Smartphone].map((Icon, i) => (
+                      <div
+                        key={i}
+                        className="w-16 h-16 rounded-xl bg-cardBg border border-border flex items-center justify-center hover:border-primary-cyan hover:scale-110 transition-all duration-300 float-slow"
+                        style={{ animationDelay: `${i * 0.2}s` }}
+                      >
+                        <Icon className="text-primary-cyan" size={24} />
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
           
-          <div>
-            <h2 className="section-heading text-left">About Me</h2>
-            <p className="text-text-secondary text-lg mb-6">
-              I'm a passionate Full Stack Developer with <span className="text-primary-cyan font-semibold">5+ years</span> of 
-              experience building web applications that make a difference. I specialize in creating 
-              end-to-end solutions that are both beautiful and performant.
-            </p>
-            <p className="text-text-secondary text-lg mb-8">
-              My journey in tech started with a curiosity for how things work on the internet. 
-              Today, I transform complex problems into elegant, scalable solutions using 
-              cutting-edge technologies.
-            </p>
-            
-            <div className="grid grid-cols-2 gap-4 mb-8">
-              {[
-                { label: 'Frontend', value: 'React, Vue, Next.js' },
-                { label: 'Backend', value: 'Node.js, Express' },
-                { label: 'Database', value: 'MySQL, MongoDB' },
-                { label: 'DevOps', value: 'AWS, Docker' },
-              ].map((item, i) => (
-                <div key={i} className="p-4 bg-cardBg rounded-lg border border-border">
-                  <div className="text-primary-cyan text-sm mb-1">{item.label}</div>
-                  <div className="text-text-primary font-medium">{item.value}</div>
-                </div>
-              ))}
+          <ScrollReveal animation="fade-left" duration={800} delay={200}>
+            <div>
+              <h2 className="section-heading text-left">About Me</h2>
+              <p className="text-text-secondary text-lg mb-6">
+                I'm a passionate Full Stack Developer with <span className="text-primary-cyan font-semibold">5+ years</span> of 
+                experience building web applications that make a difference. I specialize in creating 
+                end-to-end solutions that are both beautiful and performant.
+              </p>
+              <p className="text-text-secondary text-lg mb-8">
+                My journey in tech started with a curiosity for how things work on the internet. 
+                Today, I transform complex problems into elegant, scalable solutions using 
+                cutting-edge technologies.
+              </p>
+              
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                {[
+                  { label: 'Frontend', value: 'React, Vue, Next.js' },
+                  { label: 'Backend', value: 'Node.js, Express' },
+                  { label: 'Database', value: 'MySQL, MongoDB' },
+                  { label: 'DevOps', value: 'AWS, Docker' },
+                ].map((item, i) => (
+                  <div key={i} className="p-4 bg-cardBg rounded-lg border border-border card-animated group">
+                    <div className="text-primary-cyan text-sm mb-1 group-hover:text-primary-purple transition-colors">{item.label}</div>
+                    <div className="text-text-primary font-medium">{item.value}</div>
+                  </div>
+                ))}
+              </div>
+              
+              <Link to="/about" className="btn-outline inline-flex items-center btn-magnetic">
+                Learn More About Me
+                <ArrowRight className="ml-2" size={20} />
+              </Link>
             </div>
-            
-            <Link to="/about" className="btn-outline inline-flex items-center">
-              Learn More About Me
-              <ArrowRight className="ml-2" size={20} />
-            </Link>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* Services/What I Do Section */}
       <section className="section-container gradient-orb-bg">
-        <div className="text-center mb-12">
-          <h2 className="section-heading">What I Do</h2>
-          <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            From concept to deployment, I provide comprehensive full-stack development services
-          </p>
-        </div>
+        <ScrollReveal animation="fade-up" duration={600}>
+          <div className="text-center mb-12">
+            <h2 className="section-heading">What I Do</h2>
+            <p className="text-text-secondary text-lg max-w-2xl mx-auto">
+              From concept to deployment, I provide comprehensive full-stack development services
+            </p>
+          </div>
+        </ScrollReveal>
         
         <div className="grid md:grid-cols-2 gap-6">
           {services.map((service, index) => (
-            <div
-              key={index}
-              className="card card-hover group relative overflow-hidden"
+            <ScrollReveal 
+              key={index} 
+              animation="zoom-in" 
+              delay={index * 100} 
+              duration={500}
             >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary-cyan/10 to-transparent rounded-bl-full" />
-              
-              <div className="relative z-10">
-                <div className="w-14 h-14 rounded-xl bg-primary-cyan/10 border border-primary-cyan/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <service.icon className="text-primary-cyan" size={28} />
-                </div>
+              <div className="card card-neon group relative overflow-hidden h-full">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary-cyan/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
-                <h3 className="text-xl font-heading font-semibold mb-3 group-hover:text-primary-cyan transition-colors">
-                  {service.title}
-                </h3>
-                
-                <p className="text-text-secondary mb-4">
-                  {service.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-2">
-                  {service.skills.map((skill, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 text-xs rounded-full bg-cardBg text-text-secondary border border-border"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+                <div className="relative z-10">
+                  <div className="w-14 h-14 rounded-xl bg-primary-cyan/10 border border-primary-cyan/20 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-primary-cyan/20 transition-all duration-300">
+                    <service.icon className="text-primary-cyan" size={28} />
+                  </div>
+                  
+                  <h3 className="text-xl font-heading font-semibold mb-3 group-hover:text-primary-cyan transition-colors">
+                    {service.title}
+                  </h3>
+                  
+                  <p className="text-text-secondary mb-4">
+                    {service.description}
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-2">
+                    {service.skills.map((skill, i) => (
+                      <span
+                        key={i}
+                        className="px-3 py-1 text-xs rounded-full bg-cardBg text-text-secondary border border-border group-hover:border-primary-cyan/50 group-hover:bg-primary-cyan/10 transition-all duration-300 tag-hover"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -340,28 +351,34 @@ const Home: React.FC = () => {
             { label: 'Happy Clients', value: '30+', icon: Globe },
             { label: 'Certifications', value: '10+', icon: GitBranch },
           ].map((stat, index) => (
-            <div
-              key={index}
-              className="card text-center hover:border-primary-cyan transition-all group"
+            <ScrollReveal 
+              key={index} 
+              animation="bounce-in" 
+              delay={index * 100} 
+              duration={600}
             >
-              <stat.icon className="mx-auto mb-3 text-primary-cyan/50 group-hover:text-primary-cyan transition-colors" size={32} />
-              <div className="text-4xl md:text-5xl font-bold gradient-text mb-2">
-                {stat.value}
+              <div className="stat-card text-center group">
+                <stat.icon className="mx-auto mb-3 text-primary-cyan/50 group-hover:text-primary-cyan group-hover:scale-110 transition-all duration-300" size={32} />
+                <div className="text-4xl md:text-5xl font-bold gradient-text-animated mb-2">
+                  {stat.value}
+                </div>
+                <div className="text-text-secondary group-hover:text-text-primary transition-colors">{stat.label}</div>
               </div>
-              <div className="text-text-secondary">{stat.label}</div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
       {/* Featured Projects */}
       <section className="section-container gradient-orb-bg">
-        <div className="text-center mb-12">
-          <h2 className="section-heading">Featured Projects</h2>
-          <p className="text-text-secondary text-lg">
-            Check out some of my recent work
-          </p>
-        </div>
+        <ScrollReveal animation="fade-up" duration={600}>
+          <div className="text-center mb-12">
+            <h2 className="section-heading">Featured Projects</h2>
+            <p className="text-text-secondary text-lg">
+              Check out some of my recent work
+            </p>
+          </div>
+        </ScrollReveal>
 
         {loading ? (
           <div className="flex justify-center">
@@ -375,107 +392,119 @@ const Home: React.FC = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredProjects.map((project, idx) => (
-              <Link
-                key={project.id}
-                to={`/projects/${project.slug}`}
-                className="project-card group relative"
-                style={{ animationDelay: `${idx * 0.1}s` }}
+              <ScrollReveal 
+                key={project.id} 
+                animation="fade-up" 
+                delay={idx * 150} 
+                duration={600}
               >
-                {/* Glow effect on hover */}
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary-cyan to-primary-purple rounded-2xl opacity-0 group-hover:opacity-75 blur transition-all duration-500" />
-                
-                <div className="relative bg-cardBg rounded-2xl overflow-hidden border border-border group-hover:border-transparent transition-all duration-300">
-                  {/* Image container */}
-                  <div className="aspect-video overflow-hidden relative">
-                    <img
-                      src={getProjectThumbnail(project, idx)}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    
-                    {/* Overlay gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-cardBg via-cardBg/20 to-transparent" />
-                    
-                    {/* Category badge */}
-                    {project.category && (
-                      <div className="absolute top-4 left-4">
-                        <span className="px-3 py-1 text-xs font-medium rounded-full bg-primary-cyan/20 text-primary-cyan backdrop-blur-sm border border-primary-cyan/30">
-                          {project.category}
-                        </span>
-                      </div>
-                    )}
-                    
-                    {/* View project button on hover */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
-                      <div className="px-6 py-3 bg-primary-cyan/90 rounded-full text-background font-semibold flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                        View Project
-                        <ArrowRight size={18} />
-                      </div>
-                    </div>
-                  </div>
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="project-card group relative block h-full"
+                >
+                  {/* Glow effect on hover */}
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-primary-cyan to-primary-purple rounded-2xl opacity-0 group-hover:opacity-75 blur transition-all duration-500" />
                   
-                  {/* Content */}
-                  <div className="p-6">
-                    <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-primary-cyan transition-colors">
-                      {project.title}
-                    </h3>
+                  <div className="relative bg-cardBg rounded-2xl overflow-hidden border border-border group-hover:border-transparent transition-all duration-300 h-full">
+                    {/* Image container */}
+                    <div className="aspect-video overflow-hidden relative">
+                      <img
+                        src={getProjectThumbnail(project, idx)}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                      
+                      {/* Overlay gradient */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-cardBg via-cardBg/20 to-transparent" />
+                      
+                      {/* Category badge */}
+                      {project.category && (
+                        <div className="absolute top-4 left-4">
+                          <span className="px-3 py-1 text-xs font-medium rounded-full bg-primary-cyan/20 text-primary-cyan backdrop-blur-sm border border-primary-cyan/30">
+                            {project.category}
+                          </span>
+                        </div>
+                      )}
+                      
+                      {/* View project button on hover */}
+                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                        <div className="px-6 py-3 bg-primary-cyan/90 rounded-full text-background font-semibold flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                          View Project
+                          <ArrowRight size={18} />
+                        </div>
+                      </div>
+                    </div>
                     
-                    <p className="text-text-secondary mb-5 line-clamp-2 text-sm leading-relaxed">
-                      {project.description}
-                    </p>
-                    
-                    {/* Tech tags */}
-                    <div className="flex flex-wrap gap-2">
-                      {(Array.isArray(project.techTags) ? project.techTags : []).slice(0, 4).map((tech, index) => (
-                        <span
-                          key={index}
-                          className="px-3 py-1.5 text-xs font-medium rounded-lg bg-background text-text-secondary border border-border group-hover:border-primary-cyan/30 group-hover:text-primary-cyan transition-all duration-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                    {/* Content */}
+                    <div className="p-6">
+                      <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-primary-cyan transition-colors">
+                        {project.title}
+                      </h3>
+                      
+                      <p className="text-text-secondary mb-5 line-clamp-2 text-sm leading-relaxed">
+                        {project.description}
+                      </p>
+                      
+                      {/* Tech tags */}
+                      <div className="flex flex-wrap gap-2">
+                        {(Array.isArray(project.techTags) ? project.techTags : []).slice(0, 4).map((tech, index) => (
+                          <span
+                            key={index}
+                            className="px-3 py-1.5 text-xs font-medium rounded-lg bg-background text-text-secondary border border-border group-hover:border-primary-cyan/30 group-hover:text-primary-cyan transition-all duration-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </ScrollReveal>
             ))}
           </div>
         )}
 
-        <div className="text-center mt-12">
-          <Link to="/projects" className="btn-outline inline-flex items-center group">
-            View All Projects
-            <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
-          </Link>
-        </div>
+        <ScrollReveal animation="fade-up" delay={400}>
+          <div className="text-center mt-12">
+            <Link to="/projects" className="btn-outline inline-flex items-center group btn-magnetic">
+              View All Projects
+              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
+            </Link>
+          </div>
+        </ScrollReveal>
       </section>
 
       {/* CTA Section */}
       <section className="section-container">
-        <div className="relative overflow-hidden rounded-2xl">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary-cyan/20 to-primary-purple/20" />
-          <div className="absolute inset-0 bg-grid-pattern opacity-10" />
-          
-          <div className="relative z-10 text-center py-16 px-8">
-            <h2 className="text-3xl md:text-5xl font-heading font-bold gradient-text mb-4">
-              Let's Build Something Amazing
-            </h2>
-            <p className="text-text-secondary text-lg mb-8 max-w-2xl mx-auto">
-              Have a project in mind? I'd love to hear about it. Let's discuss how we can 
-              work together to bring your ideas to life.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/contact" className="btn-primary inline-flex items-center group">
-                Start a Conversation
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
-              </Link>
-              <Link to="/projects" className="btn-outline inline-flex items-center">
-                View My Work
-              </Link>
+        <ScrollReveal animation="zoom-in" duration={800}>
+          <div className="relative overflow-hidden rounded-2xl">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary-cyan/20 to-primary-purple/20" />
+            <div className="absolute inset-0 bg-grid-pattern opacity-10" />
+            
+            {/* Animated gradient border */}
+            <div className="absolute inset-0 rounded-2xl p-[1px] bg-gradient-to-r from-primary-cyan via-primary-purple to-primary-cyan bg-[length:200%_100%] animate-[gradientShift_3s_linear_infinite]" />
+            
+            <div className="relative z-10 text-center py-16 px-8 bg-cardBg/80 backdrop-blur-sm rounded-2xl m-[1px]">
+              <h2 className="text-3xl md:text-5xl font-heading font-bold gradient-text-animated mb-4">
+                Let's Build Something Amazing
+              </h2>
+              <p className="text-text-secondary text-lg mb-8 max-w-2xl mx-auto">
+                Have a project in mind? I'd love to hear about it. Let's discuss how we can 
+                work together to bring your ideas to life.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link to="/contact" className="btn-primary inline-flex items-center group btn-magnetic btn-ripple">
+                  Start a Conversation
+                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
+                </Link>
+                <Link to="/projects" className="btn-outline inline-flex items-center btn-magnetic">
+                  View My Work
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );
